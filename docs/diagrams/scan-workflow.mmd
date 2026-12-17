@@ -1,0 +1,11 @@
+flowchart TD
+    A["Run security scan"] --> B["Show simulation modal and start progress"]
+    B --> C{"Cancelled before completion?"}
+    C -->|Yes| D["Close; keep previous completed result"]
+    C -->|No| E["Complete four simulated scan stages"]
+    E --> F["Count non-blocked devices and all active threats"]
+    F --> G["Save last completed scan summary"]
+    G --> H["Show scan results"]
+    H --> I{"Next action"}
+    I -->|Done| J(["Return to Overview"])
+    I -->|Review threats| K(["Open Threats"])

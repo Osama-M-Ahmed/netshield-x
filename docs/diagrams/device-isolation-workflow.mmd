@@ -1,0 +1,14 @@
+flowchart TD
+    A["Open a device detail panel"] --> B{"Device currently blocked?"}
+    B -->|No| C["Simulate blocking device"]
+    C --> D["Set device blocked flag"]
+    D --> E["Treat its connections as blocked in Network and Reports"]
+    B -->|Yes| F["Simulate unblocking device"]
+    F --> G["Clear device blocked flag"]
+    G --> H{"Connection explicitly blocked?"}
+    H -->|Yes| I["Keep that connection blocked"]
+    H -->|No| J["Return that connection to active list"]
+    E --> K["Recalculate counts and save workspace"]
+    I --> K
+    J --> K
+    K --> L(["Review updated network and device state"])

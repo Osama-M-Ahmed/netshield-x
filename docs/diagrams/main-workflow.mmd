@@ -1,0 +1,21 @@
+flowchart TD
+    A(["Open NetShield X"]) --> B["Load saved workspace or fresh demo data"]
+    B --> C["Review Overview: devices, threats, traffic, health"]
+    C --> D{"Investigate suspicious activity?"}
+    D -->|Yes| E["Open Threats; search and filter events"]
+    E --> F["Inspect threat details and affected device"]
+    F --> G{"Choose response"}
+    G -->|Review complete| H["Mark threat resolved"]
+    G -->|Contain source| I["Simulate blocking source"]
+    G -->|Isolate endpoint| J["Open Devices; simulate device block"]
+    G -->|Observe only| K["Leave data unchanged"]
+    H --> L["Update shared state, counts, and device health"]
+    I --> L
+    J --> L
+    L --> M["Persist changes if browser storage is available"]
+    M --> N["Review resulting device and network state"]
+    K --> N
+    D -->|No| N
+    N --> O["Choose report type and date range"]
+    O --> P["Preview selected data and download CSV"]
+    P --> Q(["Continue monitoring or leave workspace"])

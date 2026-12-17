@@ -1,0 +1,8 @@
+stateDiagram-v2
+    direction LR
+    state "Active threat" as Active
+    state "Blocked threat" as Blocked
+    state "Resolved threat" as Resolved
+    Active --> Blocked: Simulate blocking source
+    Active --> Resolved: Mark as resolved
+    Blocked --> Resolved: Mark as resolved

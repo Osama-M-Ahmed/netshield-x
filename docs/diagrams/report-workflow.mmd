@@ -1,0 +1,16 @@
+flowchart TD
+    A["Select report type"] --> B["Select preset or custom dates"]
+    B --> C{"Dates valid and start no later than end?"}
+    C -->|No| D["Show validation message; disable download"]
+    D --> B
+    C -->|Yes| E["Select matching records from current workspace"]
+    E --> F{"Report has output rows?"}
+    F -->|No| G["Show empty state; choose another type or period"]
+    G --> B
+    F -->|Yes| H["Show report preview"]
+    H --> I["User selects Download CSV"]
+    I --> J["Generate CSV in browser"]
+    J --> K{"Generation succeeds?"}
+    K -->|Yes| L(["Download file and show export feedback"])
+    K -->|No| M["Show error; allow retry"]
+    M --> I

@@ -1,0 +1,31 @@
+flowchart LR
+    U["Dashboard User\nSecurity analyst / network administrator"]
+    subgraph NX["NetShield X — Demo System"]
+        direction TB
+        UC01(["UC-01 Monitor security overview"])
+        UC02(["UC-02 Run simulated security scan"])
+        UC03(["UC-03 Investigate a threat"])
+        UC04(["UC-04 Resolve a threat"])
+        UC05(["UC-05 Simulate blocking a source"])
+        UC06(["UC-06 Monitor network connections"])
+        UC07(["UC-07 Simulate blocking a connection"])
+        UC08(["UC-08 Inspect a device"])
+        UC09(["UC-09 Simulate device block / unblock"])
+        UC10(["UC-10 Preview and export reports"])
+        UC11(["UC-11 Save preferences"])
+        UC12(["UC-12 Reset demo workspace"])
+        UC13(["UC-13 Search and navigate alerts"])
+    end
+    U --- UC01
+    U --- UC02
+    U --- UC03
+    U --- UC04
+    U --- UC05
+    U --- UC06
+    U --- UC07
+    U --- UC08
+    U --- UC09
+    U --- UC10
+    U --- UC11
+    U --- UC12
+    U --- UC13

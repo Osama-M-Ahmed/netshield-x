@@ -1,0 +1,48 @@
+@startuml NetShieldXUseCases
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+
+actor "Dashboard User\n(Security analyst /\nnetwork administrator)" as User
+
+rectangle "NetShield X — Browser Demo" {
+  usecase "UC-01\nMonitor security overview" as UC01
+  usecase "UC-02\nRun simulated security scan" as UC02
+  usecase "UC-03\nInvestigate a threat" as UC03
+  usecase "UC-04\nResolve a threat" as UC04
+  usecase "UC-05\nSimulate blocking a source" as UC05
+  usecase "UC-06\nMonitor network connections" as UC06
+  usecase "UC-07\nSimulate blocking a connection" as UC07
+  usecase "UC-08\nInspect a device" as UC08
+  usecase "UC-09\nSimulate device block / unblock" as UC09
+  usecase "UC-10\nPreview and export reports" as UC10
+  usecase "UC-11\nSave preferences" as UC11
+  usecase "UC-12\nReset demo workspace" as UC12
+  usecase "UC-13\nSearch and navigate alerts" as UC13
+}
+
+User -- UC01
+User -- UC02
+User -- UC03
+User -- UC04
+User -- UC05
+User -- UC06
+User -- UC07
+User -- UC08
+User -- UC09
+User -- UC10
+User -- UC11
+User -- UC12
+User -- UC13
+
+note bottom of User
+  One actor; no separate permission roles
+  or login in the current implementation.
+end note
+
+note bottom of UC12
+  Protection actions and data are simulated.
+  Changes are local to this browser origin.
+end note
+@enduml
